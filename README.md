@@ -9,14 +9,14 @@
     <img src="https://img.shields.io/badge/Local-Ollama-222222?logo=ollama&amp;logoColor=white" alt="Ollama local models">
   </p>
   <p>
-    <a href="#项目需求与目标">项目需求</a> ·
-    <a href="#功能概览">功能概览</a> ·
-    <a href="#模型支持">模型支持</a> ·
-    <a href="#工程目录">工程目录</a> ·
-    <a href="#构建与安装">构建安装</a> ·
-    <a href="#使用说明">使用说明</a> ·
-    <a href="#测试与排查">测试排查</a> ·
-    <a href="#快速上手">快速上手</a>
+    <a href="#user-content-项目需求与目标">项目需求</a> ·
+    <a href="#user-content-功能概览">功能概览</a> ·
+    <a href="#user-content-模型支持">模型支持</a> ·
+    <a href="#user-content-工程目录">工程目录</a> ·
+    <a href="#user-content-构建与安装">构建安装</a> ·
+    <a href="#user-content-使用说明">使用说明</a> ·
+    <a href="#user-content-测试与排查">测试排查</a> ·
+    <a href="#user-content-快速上手">快速上手</a>
   </p>
 </div>
 
@@ -148,7 +148,7 @@ cmake --install build --prefix "$SDK_PREFIX"
 - `include/ai_chat_sdk/` 下的公开头文件。
 - `chat_sdkConfig.cmake`、版本文件与导出的 CMake 目标。
 
-应用通过 `find_package(chat_sdk CONFIG REQUIRED)` 查找安装结果，链接 `chat_sdk::chat_sdk`。该目标会携带 SDK 的头文件路径及链接依赖；`SDK_PREFIX` 需要在编译客户端的终端中保持有效。完整客户端示例见文末[快速上手](#快速上手)。
+应用通过 `find_package(chat_sdk CONFIG REQUIRED)` 查找安装结果，链接 `chat_sdk::chat_sdk`。该目标会携带 SDK 的头文件路径及链接依赖；`SDK_PREFIX` 需要在编译客户端的终端中保持有效。完整客户端示例见文末[快速上手](#user-content-快速上手)。
 
 ## 使用说明
 
@@ -189,7 +189,7 @@ cmake --install build --prefix "$SDK_PREFIX"
 
 | 配置项 | 含义 | 默认值或填写方式 |
 | --- | --- | --- |
-| `model_name` | 选用的模型名称 | 按[模型支持](#模型支持)填写，且同一次初始化中不能重复 |
+| `model_name` | 选用的模型名称 | 按[模型支持](#user-content-模型支持)填写，且同一次初始化中不能重复 |
 | `temperature` | 采样温度 | `0.7`，DeepSeek / Qwen / Ollama 将其映射为请求参数 |
 | `max_tokens` | 期望的最大生成长度 | `2048`；各 Provider 的字段映射见下文 |
 | `ApiConfig::api_key` | 远端服务密钥 | 由应用读取环境变量等外部配置后传入 |
@@ -420,4 +420,4 @@ cmake --build build
 ./build/chat_demo 'session_这里替换为实际ID'
 ~~~
 
-第一次成功运行会写入两轮对话。保持工作目录和数据库路径一致，第二次运行可通过相同 ID 读取历史并继续追问。故障时可先按 [排查表](#测试与排查) 检查服务地址与数据库路径。
+第一次成功运行会写入两轮对话。保持工作目录和数据库路径一致，第二次运行可通过相同 ID 读取历史并继续追问。故障时可先按 [排查表](#user-content-测试与排查) 检查服务地址与数据库路径。
